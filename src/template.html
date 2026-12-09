@@ -151,6 +151,7 @@
   .mock-tbl th, .mock-tbl td { border: 1px solid #CFC6B5; padding: 6px 8px; font-weight: 600; }
   .mock-tbl th { background: #F1ECE3; font-size: 11px; font-weight: 800; color: var(--ink-soft); text-align: center; line-height: 1.35; }
   .mock-tbl td.r { text-align: right; white-space: nowrap; }
+  .mock-tbl td { word-break: keep-all; }
   .mock-tbl tr.hl td { position: relative; }
   .mock-tbl tr.hl1 td { background: #E3EADF; outline: 2px solid var(--b1); outline-offset: -2px; }
   .mock-tbl tr.hl2 td { background: #EFE4D3; outline: 2px solid var(--b2); outline-offset: -2px; }
@@ -359,7 +360,9 @@
     .bucket-arrow { transform: rotate(90deg); height: 28px; }
     .bucket-ex { min-height: 0; }
     .taxmap { grid-template-columns: 1fr 1fr; }
-    .doc-grid { grid-template-columns: 1fr; }
+    .doc-grid { grid-template-columns: minmax(0, 1fr); }
+    .doc-grid > * { min-width: 0; }
+    .doc-mock { overflow-x: auto; }
   }
   @media (max-width: 768px) {
     body { padding: 16px 12px; }
@@ -403,7 +406,8 @@
     .seg button { font-size: 13px; padding: 10px 6px; }
     .mock-stamp { position: static; display: inline-block; transform: none; margin-bottom: 4px; }
     .doc-mock { padding: 12px 10px; }
-    .mock-tbl th, .mock-tbl td { padding: 6px 6px; }
+    .mock-tbl { font-size: 11px; letter-spacing: -.3px; word-break: keep-all; }
+    .mock-tbl th, .mock-tbl td { padding: 6px 4px; }
     .insight-box { padding: 24px 18px; border-radius: 16px; }
     .insight-title { font-size: 20px; }
     .insight-cta { flex-direction: column; align-items: stretch; }
@@ -586,7 +590,7 @@
               </table>
               <div class="mock-sub">이연퇴직소득세액 계산</div>
               <table class="mock-tbl">
-                <tr><th>계좌입금금액</th><th>퇴직급여</th><th>이연퇴직소득세</th></tr>
+                <tr><th>계좌입금금액</th><th>퇴직급여</th><th>이연<wbr>퇴직소득세</th></tr>
                 <tr class="hl hl2"><td class="r"><b>200,000,000</b></td><td class="r">200,000,000</td><td class="r"><b>5,075,000</b></td></tr>
               </table>
               <div class="mock-sub">납부명세</div>
